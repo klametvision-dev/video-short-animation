@@ -4,8 +4,8 @@
 # then the H.264 chunks are joined in order without re-encoding and the sound mix is muxed in exactly like render.sh.
 # Everything temporary lives in out/cloud/render-<comp> and is deleted at the end.
 # usage: scripts/render/render-cloud.sh <CompositionId> <mix.wav> <dst.mp4> [scale=1.3333] [workers=auto]
-#   e.g. EPISODE=bridge scripts/render/render-cloud.sh BridgeShort shorts/bridge/audio/mix.wav exports/bridge_2k.mp4
-#        EPISODE=bridge WORKERS=10 LOCAL_SHARE=0.15 scripts/render/render-cloud.sh BridgeShort shorts/bridge/audio/mix.wav exports/bridge_2k.mp4
+#   e.g. EPISODE=bridge scripts/render/render-cloud.sh BridgeShort shorts/bridge/audio/neural/mix.wav exports/bridge_2k.mp4
+#        EPISODE=bridge WORKERS=10 LOCAL_SHARE=0.15 scripts/render/render-cloud.sh BridgeShort shorts/bridge/audio/neural/mix.wav exports/bridge_2k.mp4
 # env:
 #   EPISODE=<name>        live progress (one lane per chunk) in shorts/<name>/progress.json via scripts/xuong.py
 #                         (XUONG_EP works too, as in render.sh)

@@ -47,15 +47,22 @@ Render thử vài khung (ảnh ra `out/stills/`, bundle tạm tự xoá):
 COMP=BridgeShort node scripts/render/bridge-stills.mjs out/stills/x_ 60,700,1460 0.5
 ```
 
+Tạo giọng đọc và bản trộn tiếng (`shorts/bridge/audio/<giọng>/mix.wav`). Repo không kèm `voice.wav`. Trên macOS dùng
+giọng hệ thống (`tts.swift`); trên Linux dùng Piper (`pip install piper-tts`, tải model `.onnx` + `.onnx.json` từ
+huggingface.co/rhasspy/piper-voices), ví dụ:
+```bash
+cd shorts/bridge && python3 voice/build_voice.py /đường/dẫn/en_US-ryan-high.onnx voice/piper && cd audio && VOICE=piper python3 mix.py
+```
+
 Render bản cuối 2K và ghép tiếng vào `exports/` **trên Modal** (mặc định; máy của bạn không bị giật;
 mỗi máy một cột tiến độ trong Xưởng phim). Tuỳ chọn: `WORKERS=10` nhanh nhất, `LOCAL_SHARE=0.15` cho máy của bạn render cùng 15%:
 ```bash
-EPISODE=bridge scripts/render/render-cloud.sh BridgeShort shorts/bridge/audio/mix.wav exports/bridge_2k.mp4
+EPISODE=bridge scripts/render/render-cloud.sh BridgeShort shorts/bridge/audio/neural/mix.wav exports/bridge_2k.mp4
 ```
 
 Render ngay trên máy (không tốn tiền, chậm hơn nhiều, máy giật vì GPU bận):
 ```bash
-XUONG_EP=bridge scripts/render/render.sh BridgeShort shorts/bridge/audio/mix.wav exports/bridge_2k.mp4
+XUONG_EP=bridge scripts/render/render.sh BridgeShort shorts/bridge/audio/neural/mix.wav exports/bridge_2k.mp4
 ```
 
 Kiểm tra từng khung của video đã render (báo cáo ra `out/qa/`):

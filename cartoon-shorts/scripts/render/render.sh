@@ -2,7 +2,7 @@
 # Final render of one short: picture at 2K (1440x2560), muxed with its sound mix, written to exports/.
 # Everything temporary (Remotion bundle, silent picture) lives in out/render-<comp> and is deleted at the end.
 # usage: scripts/render/render.sh <CompositionId> <mix.wav> <exports/name.mp4> [scale=1.3333]
-#   e.g. XUONG_EP=bridge scripts/render/render.sh BridgeShort shorts/bridge/audio/mix.wav exports/bridge_2k.mp4
+#   e.g. XUONG_EP=bridge scripts/render/render.sh BridgeShort shorts/bridge/audio/neural/mix.wav exports/bridge_2k.mp4
 # XUONG_EP=<episode> shows the render live on the Xưởng phim dashboard (AutoVideo Studio). CONCURRENCY=n sets the
 # number of Chrome tabs rendering at once (Remotion's default otherwise).
 set -e

@@ -4,6 +4,8 @@
 # picture was cut to (anchors taken from the comments in story.ts / cast.ts / mix.py). Writes <out>/voice.wav
 # (48 kHz) + <out>/words.json ({w, s, e} per word) + <out>/report.txt.
 # usage: python build_voice.py <voice identifier> <out dir> [tts rate 0..1]
+#        python build_voice.py <piper model .onnx> <out dir> [length scale, default 1.0]   (Linux / no macOS voices:
+#        Piper TTS, pip install piper-tts; models: huggingface.co/rhasspy/piper-voices)
 import sys
 sys.dont_write_bytecode = True   # no __pycache__ next to the code
 import json
@@ -76,13 +78,61 @@ def speech_bounds(x):
     return max(0, on[0] - int(0.01 * SR)), min(len(x), on[-1] + int(0.03 * SR))
 
 
+def piper_line(model, scale, text, wav, js):
+    """Same output as tts.swift (audio file + {"sr", "bytesPerFrame", "words": [{"w", "offset"}]}) from a Piper model.
+    Piper reports no word times, so each anchor word starts its own synthesized piece (exact offset) and the other words
+    are spread over their piece by phoneme count (characters if espeak groups the words differently)."""
+    import wave
+    from piper import PiperVoice, SynthesisConfig
+    if model not in PIPER:
+        PIPER[model] = PiperVoice.load(model)
+    v = PIPER[model]
+    cfg = SynthesisConfig(length_scale=float(scale))
+    anchors = {norm(a) for a, _ in next(l[3] for l in LINES if l[0] == text)}
+    toks = text.split()
+    pieces, cur = [], []
+    for t in toks:                                  # cut before every anchor word
+        if cur and any(norm(t).startswith(a) for a in anchors):
+            pieces.append(cur)
+            cur = []
+        cur.append(t)
+    pieces.append(cur)
+    audio, words, sr = [], [], 22050
+    for pw in pieces:
+        chunks = list(v.synthesize(" ".join(pw), syn_config=cfg))
+        sr = chunks[0].sample_rate
+        y = np.concatenate([c.audio_float_array for c in chunks]).astype(np.float64)
+        a, b = speech_bounds(y) if np.abs(y).max() > 0 else (0, len(y))
+        y = y[a:b]
+        groups = [g for c in chunks for g in "".join(c.phonemes).split()]
+        wts = [len(g) for g in groups] if len(groups) == len(pw) else [len(norm(t)) + 1 for t in pw]
+        cum = np.concatenate([[0], np.cumsum(wts)]) / sum(wts)
+        base = sum(len(z) for z in audio)
+        for t, f in zip(pw, cum[:-1]):
+            words.append({"w": t.strip(",.?!:;"), "offset": int(base + f * len(y))})
+        audio.append(y)
+        audio.append(np.zeros(int(0.04 * sr)))      # tiny breath between pieces
+    x = np.concatenate(audio[:-1])
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
+    json.dump({"voice": os.path.basename(model), "sr": sr, "bytesPerFrame": 1, "words": words}, open(js, "w"))
+
+
+PIPER = {}
+
+
 def norm(w):
     return "".join(c for c in w.lower() if c.isalnum() or c == "-")
 
 
 def main():
     voice, out = sys.argv[1], sys.argv[2]
-    rate = sys.argv[3] if len(sys.argv) > 3 else "0.5"
+    piper = voice.endswith(".onnx")
+    rate = sys.argv[3] if len(sys.argv) > 3 else ("1.0" if piper else "0.5")
+    os.makedirs(out, exist_ok=True)
     # per-line TTS cache in the project's temporary area (out/cache), not next to the result
     cache = os.path.join(HERE, "..", "..", "..", "out", "cache", "bridge-tts", os.path.basename(os.path.abspath(out)))
     os.makedirs(cache, exist_ok=True)
@@ -90,8 +140,10 @@ def main():
     words_out, report = [], []
     t_free = 0.0                                   # end of the previous line (no overlaps)
     for li, (text, start, latest, anchors) in enumerate(LINES, 1):
-        caf, js = os.path.join(cache, f"l{li:02d}.caf"), os.path.join(cache, f"l{li:02d}.json")
-        if not os.path.exists(js):
+        caf, js = os.path.join(cache, f"l{li:02d}.{'wav' if piper else 'caf'}"), os.path.join(cache, f"l{li:02d}.json")
+        if not os.path.exists(js) and piper:
+            piper_line(voice, rate, text, caf, js)
+        elif not os.path.exists(js):
             run("swift", os.path.join(HERE, "tts.swift"), voice, rate, text, caf, js)
         meta = json.load(open(js))
         x = decode(caf)
