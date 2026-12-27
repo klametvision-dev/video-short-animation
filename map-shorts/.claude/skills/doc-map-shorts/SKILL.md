@@ -51,3 +51,10 @@ Never ask the user to re-specify these unless they explicitly request a change:
    ```bash
    npx remotion render Main out/raw_video.mp4 --codec=h264 --crf=18
    ```
+5. **Loudness Normalization:**
+   ```bash
+   ffmpeg -y -i out/raw_video.mp4 \
+     -af "loudnorm=I=-14.0:TP=-1.0:LRA=11" \
+     -c:v copy -c:a aac -b:a 192k -ar 48000 \
+     out/final_short.mp4
+   ```
