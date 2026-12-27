@@ -1,0 +1,36 @@
+# One caption per line. *word* marks a gold italic keyword. "== id" starts a story beat.
+== hook
+Which country was the *first*
+to recognize the United States?
+Not France. Not Spain.
+It was *Morocco*.
+== revolution
+In 1777, America was at *war*
+with the British Empire,
+and fighting to survive.
+== decree
+That December, Sultan *Mohammed the Third*
+opened Morocco's ports
+to *American ships*.
+It is widely seen as
+the *first recognition*
+of the new nation.
+== betsey
+But America was slow to *reply*.
+So in 1784, Moroccan forces
+captured an American ship, the *Betsey*.
+What the Sultan really wanted
+was a *treaty*.
+== treaty
+In 1786, in *Marrakesh*, he got it:
+a treaty of *peace and friendship*,
+later signed by Thomas Jefferson
+and *John Adams*.
+== legacy
+In 1821, Morocco gave America
+a building in *Tangier*,
+its first public property *abroad*.
+== recap
+One ocean apart.
+Nearly *two hundred and fifty years*.
+One of America's *oldest friendships*.
