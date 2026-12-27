@@ -79,3 +79,23 @@ export const geoArc = (
     return [lng2 / rad, lat2 / rad] as LngLat;
   });
 };
+
+/** Sea lane through waypoints, with rounded corners. */
+export const seaLane = (...stops: LngLat[]): LngLat[] => {
+  let pts = stops;
+  for (let pass = 0; pass < 3; pass++) {
+    const next: LngLat[] = [pts[0]];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [a, b] = [pts[i], pts[i + 1]];
+      const mix = (k: number): LngLat => [
+        a[0] + (b[0] - a[0]) * k,
+        a[1] + (b[1] - a[1]) * k,
+      ];
+      if (i > 0) next.push(mix(0.25));
+      if (i < pts.length - 2) next.push(mix(0.75));
+    }
+    next.push(pts[pts.length - 1]);
+    pts = next;
+  }
+  return greatCircle(...pts);
+};

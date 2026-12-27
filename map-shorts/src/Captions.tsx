@@ -1,12 +1,15 @@
 import { AbsoluteFill, interpolate } from "remotion";
-import { cues } from "./data/cues";
 import { fontFamily } from "./font";
-import { dates, fade, FPS } from "./story";
+import { Cue, fade, FPS, Story } from "./engine";
 
 const shadow = "0 3px 14px rgba(0,0,0,0.75), 0 1px 3px rgba(0,0,0,0.6)";
 
 /** Style 4: Documentary Serif. */
-export const Captions: React.FC<{ t: number }> = ({ t }) => {
+export const Captions: React.FC<{
+  t: number;
+  cues: Cue[];
+  chips: Story["chips"];
+}> = ({ t, cues, chips }) => {
   const i = cues.filter((c) => t >= c.start).length - 1;
   const cue = cues[i];
   // Hold through short gaps so captions do not blink between phrases.
@@ -24,7 +27,7 @@ export const Captions: React.FC<{ t: number }> = ({ t }) => {
             "linear-gradient(to bottom, rgba(4,14,26,0.75) 0%, transparent 22%, transparent 58%, rgba(4,14,26,0.8) 78%, rgba(4,14,26,0.9) 100%)",
         }}
       />
-      {dates.map((d) => (
+      {chips.map((d) => (
         <div
           key={d.text}
           style={{

@@ -41,6 +41,11 @@ Never ask the user to re-specify these unless they explicitly request a change:
    - Parse `public/subtitles.vtt` (or generated timestamps) into a typed TypeScript cue array (`src/data/cues.ts`).
    - Drive every camera pan/zoom, country highlight, tactical arrow draw-on, and caption fade directly from those exact start/end timestamps.
 
+## Project Layout (one file set per story)
+- Script: `data/<story>.txt`. Run `python3 scripts/make_voice.py <story>` (works in cloud sessions where plain `edge-tts` fails), then `python3 scripts/make_audio.py <story>`. Files go to `public/<story>/` and `src/data/<story>.ts`, in place of the single-file paths above.
+- Map scenes: `src/stories/<story>.ts`, registered in `src/stories/index.ts`. `current` there is what `Main` renders; each story also renders by its own id.
+- For news topics, check the facts against at least two sources and attribute disputed claims.
+
 ## Production Workflow
 1. **Script Prep:** If given a topic instead of a script, write a tight, high-retention 60–90s factual script structured around: Hook (0–5s) → Geographic Context → Key Event / Tactical Arrows → Escalation / Global Impact → Recap.
 2. **Voice & Timing:** Run the Voiceover Pipeline to produce `public/voiceover.mp3` and `public/subtitles.vtt`, then inspect the total duration with `ffprobe`.

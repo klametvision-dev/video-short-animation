@@ -8,30 +8,34 @@ import {
   useCurrentFrame,
 } from "remotion";
 import { Captions } from "./Captions";
-import { cues } from "./data/cues";
+import { cameraAt, Cue, FPS } from "./engine";
 import { MapLayer } from "./MapLayer";
 import { Overlay } from "./Overlay";
-import { cameraAt, FPS, sfx } from "./story";
+import { stories, StoryId } from "./stories";
 
 /** Music level: low under speech, swelling in pauses. */
-const musicVolume = (frame: number) => {
+const musicVolume = (cues: Cue[], frame: number) => {
   const t = frame / FPS;
   const gap = Math.min(...cues.map((c) => Math.max(c.start - t, t - c.end, 0)));
   return interpolate(gap, [0, 0.4], [0.16, 0.3], { extrapolateRight: "clamp" });
 };
 
-export const Main: React.FC = () => {
+export const Main: React.FC<{ storyId: StoryId }> = ({ storyId }) => {
+  const story = stories[storyId];
   const t = useCurrentFrame() / FPS;
-  const cam = useMemo(() => cameraAt(t), [t]);
+  const cam = useMemo(() => cameraAt(story, t), [story, t]);
   return (
     <AbsoluteFill style={{ backgroundColor: "#071A2E" }}>
-      <MapLayer cam={cam} t={t} />
-      <Overlay cam={cam} t={t} />
-      <Captions t={t} />
-      <Html5Audio src={staticFile("voiceover.mp3")} />
-      <Html5Audio src={staticFile("music.wav")} volume={musicVolume} />
+      <MapLayer cam={cam} t={t} highlights={story.highlights} />
+      <Overlay cam={cam} t={t} routes={story.routes} markers={story.markers} />
+      <Captions t={t} cues={story.cues} chips={story.chips} />
+      <Html5Audio src={staticFile(`${story.id}/voiceover.mp3`)} />
+      <Html5Audio
+        src={staticFile(`${story.id}/music.wav`)}
+        volume={(f) => musicVolume(story.cues, f)}
+      />
       {(["whoosh", "pulse"] as const).flatMap((name) =>
-        sfx[name].map((at) => (
+        story.sfx[name].map((at) => (
           <Sequence
             key={`${name}-${at}`}
             from={Math.max(0, Math.round(at * FPS))}

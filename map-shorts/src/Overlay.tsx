@@ -1,7 +1,7 @@
 import { Easing, interpolate } from "remotion";
 import { fontFamily } from "./font";
 import { Camera, HEIGHT, Point, project, WIDTH } from "./geo";
-import { fade, Marker, markers, Route, routes } from "./story";
+import { fade, Marker, Route } from "./engine";
 
 const CREAM = "#F5EFE0";
 
@@ -150,7 +150,12 @@ const MarkerView: React.FC<{ marker: Marker; cam: Camera; t: number }> = ({
   );
 };
 
-export const Overlay: React.FC<{ cam: Camera; t: number }> = ({ cam, t }) => (
+export const Overlay: React.FC<{
+  cam: Camera;
+  t: number;
+  routes: Route[];
+  markers: Marker[];
+}> = ({ cam, t, routes, markers }) => (
   <svg width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }}>
     <defs>
       <filter

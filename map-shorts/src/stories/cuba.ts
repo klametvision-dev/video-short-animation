@@ -1,25 +1,10 @@
-import { Easing, interpolate } from "remotion";
-import { cues } from "./data/cues";
-import { Camera, geoArc, greatCircle, LngLat } from "./geo";
+import { audioDurationSec, cues } from "../data/cuba";
+import { AMBER, BLUE, RED, Story, timing } from "../engine";
+import { geoArc, greatCircle, LngLat } from "../geo";
 
-export const FPS = 30;
+const { at, beat, end: END } = timing(cues);
 
-/** Start or end time (seconds) of the first caption containing `phrase`. */
-export const at = (phrase: string, edge: "start" | "end" = "start") => {
-  const cue = cues.find((c) => c.text.replace(/\*/g, "").includes(phrase));
-  if (!cue) throw new Error(`No caption contains "${phrase}"`);
-  return cue[edge];
-};
-
-const beat = (name: string) => {
-  const cue = cues.find((c) => c.beat === name);
-  if (!cue) throw new Error(`No beat "${name}"`);
-  return cue.start;
-};
-
-const END = cues[cues.length - 1].end;
-
-export const T = {
+const T = {
   cuba: beat("cuba"),
   spy: beat("spy"),
   range: beat("range"),
@@ -42,7 +27,7 @@ export const T = {
   end: END,
 };
 
-export const place = {
+const place = {
   sanCristobal: [-83.05, 22.72],
   keyWest: [-81.78, 24.555],
   cubaCoast: [-81.837, 23.163],
@@ -56,7 +41,7 @@ export const place = {
 } satisfies Record<string, LngLat>;
 
 // Zoom ends shortly after each beat starts, then drifts slowly to the next one.
-const keys: [number, LngLat, number][] = [
+const keys: Story["keys"] = [
   [0, [-79, 27], 3.6],
   [T.cuba - 0.4, [-80, 25.5], 4.15],
   [T.cuba + 1.6, [-81, 23.8], 5.7],
@@ -79,47 +64,9 @@ const keys: [number, LngLat, number][] = [
   [END + 0.8, [-81, 24.6], 5.15],
 ];
 
-export const cameraAt = (t: number): Camera => {
-  const times = keys.map((k) => k[0]);
-  const ease = {
-    easing: Easing.inOut(Easing.sin),
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  } as const;
-  const track = (values: number[]) => interpolate(t, times, values, ease);
-  // Pull back mid-flight on ocean crossings so shots are not empty water.
-  const pullBack = (from: number, to: number, amount: number) => {
-    const p = interpolate(t, [from, to], [0, 1], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    });
-    return amount * Math.sin(Math.PI * p) ** 2;
-  };
-  const dip =
-    pullBack(T.deal - 0.3, T.remove, 1.5) +
-    pullBack(T.recap - 0.3, T.recap + 2.6, 2.1);
-  return {
-    center: [track(keys.map((k) => k[1][0])), track(keys.map((k) => k[1][1]))],
-    zoom: track(keys.map((k) => k[2])) - dip,
-  };
-};
-
-export type Route = {
-  path: LngLat[];
-  color: string;
-  from: number;
-  draw: number;
-  until: number;
-  arrow?: boolean;
-  dashed?: boolean;
-  width?: number;
-};
-
-const RED = "#E63946";
-const AMBER = "#F4A261";
 const { sanCristobal, miami, atlanta, washington } = place;
 
-export const routes: Route[] = [
+const routes: Story["routes"] = [
   // Cold open.
   {
     path: greatCircle(sanCristobal, washington),
@@ -290,17 +237,7 @@ export const routes: Route[] = [
   },
 ];
 
-export type Marker = {
-  at: LngLat;
-  label: string;
-  from: number;
-  until: number;
-  color?: string;
-  side?: "left" | "right" | "top" | "bottom";
-  kind?: "dot" | "cross" | "country" | "none";
-};
-
-export const markers: Marker[] = [
+const markers: Story["markers"] = [
   {
     at: [-79.0, 21.75],
     label: "CUBA",
@@ -429,17 +366,12 @@ const USSR = [
   "TJK",
 ];
 
-export const highlights: {
-  id: string;
-  codes: string[];
-  color: string;
-  windows: [number, number][];
-}[] = [
+const highlights: Story["highlights"] = [
   { id: "cuba", codes: ["CUB"], color: RED, windows: [[-1, T.end + 9]] },
   {
     id: "usa",
     codes: ["USA"],
-    color: "#6FA8DC",
+    color: BLUE,
     windows: [
       [-1, T.ships + 1],
       [T.recap, T.end + 9],
@@ -462,14 +394,7 @@ export const highlights: {
   },
 ];
 
-/** 0-1 visibility with soft fades. */
-export const fade = (t: number, from: number, until: number, secs = 0.4) =>
-  interpolate(t, [from, from + secs, until, until + secs], [0, 1, 1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
-export const dates = [
+const chips = [
   { text: "October 1962", from: 0.3, until: T.spy - 0.4 },
   { text: "14 October 1962", from: T.spy, until: T.quarantine - 0.4 },
   { text: "22 October 1962", from: T.quarantine, until: T.shootdown - 0.4 },
@@ -478,7 +403,7 @@ export const dates = [
   { text: "16–28 October 1962", from: T.recap, until: T.end + 9 },
 ];
 
-export const sfx = {
+const sfx = {
   whoosh: [
     T.cuba - 0.4,
     T.range - 0.2,
@@ -498,4 +423,20 @@ export const sfx = {
     T.turkey,
     T.recap + 2.4,
   ],
+};
+
+export const cuba: Story = {
+  id: "cuba",
+  cues,
+  audioDurationSec,
+  keys,
+  pullBacks: [
+    [T.deal - 0.3, T.remove, 1.5],
+    [T.recap - 0.3, T.recap + 2.6, 2.1],
+  ],
+  routes,
+  markers,
+  highlights,
+  chips,
+  sfx,
 };

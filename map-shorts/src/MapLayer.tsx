@@ -3,7 +3,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { staticFile, useDelayRender } from "remotion";
 import { Camera, HEIGHT, mapCenter, WIDTH } from "./geo";
-import { fade, highlights } from "./story";
+import { fade, Highlight } from "./engine";
 
 const asset = (file: string) =>
   new URL(staticFile(file), window.location.href).href;
@@ -20,7 +20,11 @@ const hasLand = (ctx: CanvasRenderingContext2D) => {
   return false;
 };
 
-export const MapLayer: React.FC<{ cam: Camera; t: number }> = ({ cam, t }) => {
+export const MapLayer: React.FC<{
+  cam: Camera;
+  t: number;
+  highlights: Highlight[];
+}> = ({ cam, t, highlights }) => {
   const ref = useRef<HTMLDivElement>(null);
   const plate = useRef<HTMLCanvasElement>(null);
   const { delayRender, continueRender, cancelRender } = useDelayRender();
@@ -131,7 +135,7 @@ export const MapLayer: React.FC<{ cam: Camera; t: number }> = ({ cam, t }) => {
       setMap(m);
       continueRender(loading);
     });
-  }, [loading, continueRender, cancelRender]);
+  }, [loading, continueRender, cancelRender, highlights]);
 
   useLayoutEffect(() => {
     if (!map) return;
@@ -170,7 +174,7 @@ export const MapLayer: React.FC<{ cam: Camera; t: number }> = ({ cam, t }) => {
     };
     map.on("idle", check);
     map.triggerRepaint();
-  }, [map, cam, t, delayRender, continueRender]);
+  }, [map, cam, t, highlights, delayRender, continueRender]);
 
   return (
     <>

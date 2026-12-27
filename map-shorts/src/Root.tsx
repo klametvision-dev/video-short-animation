@@ -1,16 +1,25 @@
 import { Composition } from "remotion";
-import { audioDurationSec } from "./data/cues";
+import { FPS } from "./engine";
 import { HEIGHT, WIDTH } from "./geo";
 import { Main } from "./Main";
-import { FPS } from "./story";
+import { current, stories, StoryId } from "./stories";
 
-export const RemotionRoot: React.FC = () => (
+const composition = (id: string, storyId: StoryId) => (
   <Composition
-    id="Main"
+    key={id}
+    id={id}
     component={Main}
+    defaultProps={{ storyId }}
     width={WIDTH}
     height={HEIGHT}
     fps={FPS}
-    durationInFrames={Math.ceil(audioDurationSec * FPS)}
+    durationInFrames={Math.ceil(stories[storyId].audioDurationSec * FPS)}
   />
+);
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    {composition("Main", current)}
+    {(Object.keys(stories) as StoryId[]).map((id) => composition(id, id))}
+  </>
 );

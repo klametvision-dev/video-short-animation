@@ -1,0 +1,42 @@
+# One caption per line. *word* marks a gold italic keyword. "== id" starts a story beat.
+== hook
+From *January 1st*,
+one of the world's most important waterways
+gets a *new rule*.
+== strait
+This is the *Strait of Hormuz*,
+between *Iran* and Oman.
+== oil
+Before this year's war,
+about *twenty million barrels* of oil
+passed through here every day.
+That is a *quarter*
+of all oil traded by sea.
+== asia
+Most of it went to *Asia*:
+China, India, Japan, and South Korea.
+== ban
+Now, Iran says any ship
+that calls at an *Israeli port*
+from January 1st
+will be *barred* from the strait
+for *twenty-four months*.
+== legal
+Can Iran do that?
+Legal analysts say ships
+have a *right of passage*.
+But Iran never *ratified* that treaty.
+And how it would enforce the ban
+is still *unclear*.
+== traffic
+This summer, oil flows
+were already *less than half*
+of last year's.
+== bypass
+Pipelines can carry some oil *around* it,
+but not all of it.
+== recap
+One *narrow strait*.
+One new rule.
+And the whole world watching
+*what happens next*.

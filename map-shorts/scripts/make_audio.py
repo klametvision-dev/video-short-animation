@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Synthesize royalty-free audio: public/music.wav, whoosh.wav, pulse.wav.
+"""Synthesize royalty-free audio: public/<story>/music.wav and shared whoosh.wav, pulse.wav.
 
-Usage: python3 scripts/make_audio.py <music length in seconds, max 180>
+Usage: python3 scripts/make_audio.py <story>   (after make_voice.py; music matches the voiceover, max 180 s)
 """
 import pathlib
+import subprocess
 import sys
 import wave
 
@@ -12,7 +13,10 @@ import numpy as np
 SR = 48000
 OUT = pathlib.Path(__file__).resolve().parent.parent / "public"
 rng = np.random.default_rng(1962)
-length = min(float(sys.argv[1]), 180)
+STORY = sys.argv[1]
+length = min(float(subprocess.check_output(
+    ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+     str(OUT / STORY / "voiceover.mp3")])), 180)
 
 
 def save(name, stereo, peak):
@@ -52,7 +56,7 @@ for i, at in enumerate(np.arange(1, length - .1, 1.0)):
     s = int(at * SR)
     music[s:s + tick_n] += tick[:n - s, None] * (1 if i % 2 else .6)
 music *= np.clip(np.minimum(t / 1.0, (length - t) / 2.0), 0, 1)[:, None]
-save("music.wav", music, .7)
+save(f"{STORY}/music.wav", music, .7)
 
 # Whoosh: noise swelling through a rising band.
 n = int(1.4 * SR)
