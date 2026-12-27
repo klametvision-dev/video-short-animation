@@ -87,9 +87,15 @@ export const cameraAt = (t: number): Camera => {
     extrapolateRight: "clamp",
   } as const;
   const track = (values: number[]) => interpolate(t, times, values, ease);
+  // Pull back mid-flight from Turkey to Cuba so the shot is not empty ocean.
+  const crossing = interpolate(t, [T.recap - 0.3, T.recap + 2.6], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
   return {
     center: [track(keys.map((k) => k[1][0])), track(keys.map((k) => k[1][1]))],
-    zoom: track(keys.map((k) => k[2])),
+    zoom:
+      track(keys.map((k) => k[2])) - 2.1 * Math.sin(Math.PI * crossing) ** 2,
   };
 };
 

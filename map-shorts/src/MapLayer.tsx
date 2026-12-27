@@ -131,14 +131,18 @@ export const MapLayer: React.FC<{ cam: Camera; t: number }> = ({ cam, t }) => {
     }
     map.jumpTo({ center: mapCenter(cam), zoom: cam.zoom });
     // "idle" can fire before the new tiles are drawn, which leaves the land
-    // blank. Every shot contains land, so wait until some is on screen.
+    // blank. Wait for two settled passes with land on screen, or for many
+    // passes when the shot really is open ocean.
+    let withLand = 0;
     let settled = 0;
     const check = () => {
-      const drawn =
-        map.areTilesLoaded() &&
-        map.queryRenderedFeatures({ layers: ["land"] }).length > 0;
-      settled = drawn ? settled + 1 : 0;
-      if (settled === 2) {
+      if (map.areTilesLoaded()) {
+        settled++;
+        if (map.queryRenderedFeatures({ layers: ["land"] }).length > 0) {
+          withLand++;
+        }
+      }
+      if (withLand >= 2 || settled >= 30) {
         map.off("idle", check);
         continueRender(handle);
       } else {
