@@ -17,6 +17,7 @@ Never ask the user to re-specify these unless they explicitly request a change:
 - **Map Aesthetic:**
   - Deep ocean navy/dark blue background (`#071A2E`–`#0B2540`).
   - Real country borders loaded exclusively from `public/ne_50m_admin_0_countries.geojson` (never invent coordinates or rough polygons from memory).
+  - Morocco is always one complete, undivided shape: never draw or label Western Sahara. After any fresh download of the borders file, run `python3 scripts/merge_morocco.py`.
   - Highlighted countries with subtle fill tint and crisp glowing border stroke.
   - Animated tactical arrows (glowing red `#E63946` or amber `#F4A261` dashed/solid arcs) drawn along accurate lat/lon great-circle paths.
   - Continuous, eased camera flight (`interpolate` with smooth cubic/sine easing) connecting each story beat—no jarring jump cuts.

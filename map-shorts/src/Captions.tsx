@@ -106,7 +106,7 @@ export const Captions: React.FC<{ t: number }> = ({ t }) => {
           color: "rgba(245,239,224,0.6)",
         }}
       >
-        Modern borders shown · Natural Earth
+        Modern borders · Adapted from Natural Earth
       </div>
     </>
   );
