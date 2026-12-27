@@ -1,0 +1,43 @@
+# One caption per line. *word* marks a gold italic keyword. "== id" starts a story beat.
+== hook
+In *October 1962*,
+the world came to the brink
+of *nuclear war*.
+== cuba
+The flashpoint was *Cuba*,
+an island just *ninety miles*
+from Florida.
+== spy
+On October 14th,
+an American *U-2* spy plane
+photographed Soviet *missile sites*
+being built in western Cuba.
+== range
+Those missiles could strike targets
+more than *a thousand miles* away.
+Miami, Atlanta,
+even *Washington* was in range.
+== quarantine
+On October 22nd,
+President *Kennedy* told the nation,
+and ordered a *naval quarantine*
+around the island.
+== ships
+But Soviet ships were already
+crossing the *Atlantic*.
+The world held its breath.
+== shootdown
+On October 27th,
+a U-2 was *shot down* over Cuba,
+and its pilot was *killed*.
+== deal
+One day later, a *deal*.
+Khrushchev would *remove* the missiles.
+Kennedy promised not to *invade*,
+and secretly agreed to pull
+American missiles out of *Turkey*.
+== recap
+*Thirteen days*. Ninety miles.
+And perhaps the closest
+the Cold War ever came
+to *nuclear war*.
