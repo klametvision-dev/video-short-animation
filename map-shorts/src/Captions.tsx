@@ -97,20 +97,6 @@ export const Captions: React.FC<{
           </div>
         </div>
       ) : null}
-      <div
-        style={{
-          position: "absolute",
-          top: 1530,
-          width: "100%",
-          textAlign: "center",
-          fontFamily,
-          fontWeight: 700,
-          fontSize: 24,
-          color: "rgba(245,239,224,0.6)",
-        }}
-      >
-        Modern borders · Adapted from Natural Earth
-      </div>
     </>
   );
 };

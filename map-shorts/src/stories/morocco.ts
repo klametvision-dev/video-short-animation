@@ -218,7 +218,7 @@ export const morocco: Story = {
       kind: "country",
     },
     {
-      at: [-3.5, 53.4],
+      at: [-11.5, 53.4],
       label: "BRITAIN",
       from: T.war + 0.8,
       until: T.decree - 0.2,
