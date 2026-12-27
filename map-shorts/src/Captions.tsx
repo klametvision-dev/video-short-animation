@@ -79,15 +79,18 @@ export const Captions: React.FC<{ t: number }> = ({ t }) => {
               textShadow: shadow,
             }}
           >
-            {cue.text.split("*").map((part, k) =>
-              k % 2 ? (
-                <em key={k} style={{ color: "#D4AF37" }}>
-                  {part}
-                </em>
-              ) : (
-                part
-              ),
-            )}
+            {cue.text /* keep "U-2" on one line */
+              .replace(/-/g, "\u2060-\u2060")
+              .split("*")
+              .map((part, k) =>
+                k % 2 ? (
+                  <em key={k} style={{ color: "#D4AF37" }}>
+                    {part}
+                  </em>
+                ) : (
+                  part
+                ),
+              )}
           </div>
         </div>
       ) : null}

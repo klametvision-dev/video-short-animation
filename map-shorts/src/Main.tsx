@@ -40,7 +40,7 @@ export const Main: React.FC = () => {
           >
             <Html5Audio
               src={staticFile(`${name}.wav`)}
-              volume={name === "whoosh" ? 0.22 : 0.4}
+              volume={name === "whoosh" ? 0.2 : 0.25}
             />
           </Sequence>
         )),

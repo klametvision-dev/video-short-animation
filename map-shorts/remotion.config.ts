@@ -11,6 +11,7 @@ import { Config } from "@remotion/cli/config";
 Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
+Config.setColorSpace("bt709");
 Config.setDefaultPremountInSeconds(2);
 // MapLibre needs WebGL in headless Chrome.
 Config.setChromiumOpenGlRenderer("angle");

@@ -11,8 +11,18 @@ const asset = (file: string) =>
 const strength = (t: number, windows: [number, number][]) =>
   Math.max(...windows.map(([a, b]) => fade(t, a, b, 0.6)));
 
+/** Any pixel redder than the ocean (#071A2E). */
+const hasLand = (ctx: CanvasRenderingContext2D) => {
+  const { data } = ctx.getImageData(0, 0, WIDTH, HEIGHT);
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i] > 20) return true;
+  }
+  return false;
+};
+
 export const MapLayer: React.FC<{ cam: Camera; t: number }> = ({ cam, t }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const plate = useRef<HTMLCanvasElement>(null);
   const { delayRender, continueRender, cancelRender } = useDelayRender();
   const [loading] = useState(() => delayRender("Loading map"));
   const [map, setMap] = useState<maplibregl.Map | null>(null);
@@ -25,7 +35,10 @@ export const MapLayer: React.FC<{ cam: Camera; t: number }> = ({ cam, t }) => {
       interactive: false,
       attributionControl: false,
       fadeDuration: 0,
-      canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
+      canvasContextAttributes: {
+        preserveDrawingBuffer: true,
+        antialias: false,
+      },
       center: [-79, 27],
       zoom: 3.6,
       style: {
@@ -130,19 +143,25 @@ export const MapLayer: React.FC<{ cam: Camera; t: number }> = ({ cam, t }) => {
       map.setPaintProperty(`${id}-edge`, "line-opacity", s);
     }
     map.jumpTo({ center: mapCenter(cam), zoom: cam.zoom });
-    // "idle" can fire before the new tiles are drawn, which leaves the land
-    // blank. Wait for two settled passes with land on screen, or for many
-    // passes when the shot really is open ocean.
+    // Screenshots occasionally miss a fresh WebGL frame, which flashes an empty
+    // map. Copy the frame to a 2D canvas and release it only once the land
+    // MapLibre reports is really in the pixels.
+    const ctx = plate.current!.getContext("2d", { willReadFrequently: true })!;
     let withLand = 0;
-    let settled = 0;
+    let openOcean = 0;
     const check = () => {
       if (map.areTilesLoaded()) {
-        settled++;
-        if (map.queryRenderedFeatures({ layers: ["land"] }).length > 0) {
-          withLand++;
+        if (map.queryRenderedFeatures({ layers: ["land"] }).length === 0) {
+          openOcean++;
+        } else {
+          ctx.drawImage(map.getCanvas(), 0, 0, WIDTH, HEIGHT);
+          if (hasLand(ctx)) withLand++;
         }
       }
-      if (withLand >= 2 || settled >= 30) {
+      if (withLand >= 2 || openOcean >= 30) {
+        if (withLand === 0) {
+          ctx.drawImage(map.getCanvas(), 0, 0, WIDTH, HEIGHT);
+        }
         map.off("idle", check);
         continueRender(handle);
       } else {
@@ -153,5 +172,18 @@ export const MapLayer: React.FC<{ cam: Camera; t: number }> = ({ cam, t }) => {
     map.triggerRepaint();
   }, [map, cam, t, delayRender, continueRender]);
 
-  return <div ref={ref} style={{ width: WIDTH, height: HEIGHT }} />;
+  return (
+    <>
+      <div
+        ref={ref}
+        style={{ width: WIDTH, height: HEIGHT, visibility: "hidden" }}
+      />
+      <canvas
+        ref={plate}
+        width={WIDTH}
+        height={HEIGHT}
+        style={{ position: "absolute", inset: 0 }}
+      />
+    </>
+  );
 };
