@@ -1,0 +1,393 @@
+{
+ "slug": "atlas-demo",
+ "voice": "en-US-AndrewNeural",
+ "rate": "+4%",
+ "duration": 25.858,
+ "scenes": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "end": 5.162,
+   "voice_start": 0.1,
+   "audio": "audio/s01.mp3",
+   "words": [
+    {
+     "text": "Something",
+     "start": 0.2,
+     "end": 0.609
+    },
+    {
+     "text": "enormous",
+     "start": 0.621,
+     "end": 1.089
+    },
+    {
+     "text": "is",
+     "start": 1.113,
+     "end": 1.234
+    },
+    {
+     "text": "holding",
+     "start": 1.246,
+     "end": 1.582
+    },
+    {
+     "text": "back",
+     "start": 1.594,
+     "end": 1.835
+    },
+    {
+     "text": "the",
+     "start": 1.847,
+     "end": 1.919
+    },
+    {
+     "text": "largest",
+     "start": 1.931,
+     "end": 2.363
+    },
+    {
+     "text": "hot",
+     "start": 2.376,
+     "end": 2.652
+    },
+    {
+     "text": "desert",
+     "start": 2.664,
+     "end": 3.0
+    },
+    {
+     "text": "on",
+     "start": 3.013,
+     "end": 3.181
+    },
+    {
+     "text": "Earth.",
+     "start": 3.193,
+     "end": 3.541
+    },
+    {
+     "text": "And",
+     "start": 3.888,
+     "end": 4.068
+    },
+    {
+     "text": "it",
+     "start": 4.08,
+     "end": 4.164
+    },
+    {
+     "text": "is",
+     "start": 4.176,
+     "end": 4.249
+    },
+    {
+     "text": "not",
+     "start": 4.261,
+     "end": 4.501
+    },
+    {
+     "text": "water.",
+     "start": 4.513,
+     "end": 4.862
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "start": 5.162,
+   "end": 11.465,
+   "voice_start": 5.262,
+   "audio": "audio/s02.mp3",
+   "words": [
+    {
+     "text": "On",
+     "start": 5.362,
+     "end": 5.59
+    },
+    {
+     "text": "one",
+     "start": 5.602,
+     "end": 5.782
+    },
+    {
+     "text": "side,",
+     "start": 5.794,
+     "end": 6.191
+    },
+    {
+     "text": "endless",
+     "start": 6.515,
+     "end": 6.744
+    },
+    {
+     "text": "sand.",
+     "start": 6.756,
+     "end": 7.128
+    },
+    {
+     "text": "On",
+     "start": 7.475,
+     "end": 7.643
+    },
+    {
+     "text": "the",
+     "start": 7.655,
+     "end": 7.751
+    },
+    {
+     "text": "other,",
+     "start": 7.763,
+     "end": 8.088
+    },
+    {
+     "text": "snow,",
+     "start": 8.376,
+     "end": 8.821
+    },
+    {
+     "text": "cedar",
+     "start": 9.11,
+     "end": 9.41
+    },
+    {
+     "text": "forests,",
+     "start": 9.422,
+     "end": 9.939
+    },
+    {
+     "text": "and",
+     "start": 10.191,
+     "end": 10.312
+    },
+    {
+     "text": "green",
+     "start": 10.324,
+     "end": 10.636
+    },
+    {
+     "text": "valleys.",
+     "start": 10.648,
+     "end": 11.165
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "start": 11.465,
+   "end": 15.485,
+   "voice_start": 11.565,
+   "audio": "audio/s03.mp3",
+   "words": [
+    {
+     "text": "This",
+     "start": 11.665,
+     "end": 11.917
+    },
+    {
+     "text": "is",
+     "start": 11.929,
+     "end": 12.025
+    },
+    {
+     "text": "Morocco.",
+     "start": 12.037,
+     "end": 12.614
+    },
+    {
+     "text": "And",
+     "start": 12.961,
+     "end": 13.129
+    },
+    {
+     "text": "the",
+     "start": 13.141,
+     "end": 13.213
+    },
+    {
+     "text": "line",
+     "start": 13.225,
+     "end": 13.43
+    },
+    {
+     "text": "you",
+     "start": 13.442,
+     "end": 13.502
+    },
+    {
+     "text": "are",
+     "start": 13.514,
+     "end": 13.586
+    },
+    {
+     "text": "looking",
+     "start": 13.598,
+     "end": 13.911
+    },
+    {
+     "text": "at",
+     "start": 13.923,
+     "end": 14.043
+    },
+    {
+     "text": "is",
+     "start": 14.055,
+     "end": 14.139
+    },
+    {
+     "text": "the",
+     "start": 14.151,
+     "end": 14.247
+    },
+    {
+     "text": "Atlas",
+     "start": 14.271,
+     "end": 14.644
+    },
+    {
+     "text": "Mountains.",
+     "start": 14.656,
+     "end": 15.185
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "start": 15.485,
+   "end": 19.65,
+   "voice_start": 15.585,
+   "audio": "audio/s04.mp3",
+   "words": [
+    {
+     "text": "Its",
+     "start": 15.685,
+     "end": 15.889
+    },
+    {
+     "text": "highest",
+     "start": 15.901,
+     "end": 16.189
+    },
+    {
+     "text": "peak,",
+     "start": 16.201,
+     "end": 16.55
+    },
+    {
+     "text": "Toubkal,",
+     "start": 16.742,
+     "end": 17.211
+    },
+    {
+     "text": "rises",
+     "start": 17.451,
+     "end": 17.8
+    },
+    {
+     "text": "more",
+     "start": 17.812,
+     "end": 18.016
+    },
+    {
+     "text": "than",
+     "start": 18.028,
+     "end": 18.161
+    },
+    {
+     "text": "four",
+     "start": 18.173,
+     "end": 18.497
+    },
+    {
+     "text": "thousand",
+     "start": 18.509,
+     "end": 18.882
+    },
+    {
+     "text": "meters.",
+     "start": 18.894,
+     "end": 19.35
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "start": 19.65,
+   "end": 25.858,
+   "voice_start": 19.75,
+   "audio": "audio/s05.mp3",
+   "words": [
+    {
+     "text": "Atlantic",
+     "start": 19.85,
+     "end": 20.343
+    },
+    {
+     "text": "storms",
+     "start": 20.355,
+     "end": 20.74
+    },
+    {
+     "text": "hit",
+     "start": 20.752,
+     "end": 20.908
+    },
+    {
+     "text": "these",
+     "start": 20.92,
+     "end": 21.088
+    },
+    {
+     "text": "slopes,",
+     "start": 21.1,
+     "end": 21.629
+    },
+    {
+     "text": "drop",
+     "start": 21.87,
+     "end": 22.11
+    },
+    {
+     "text": "their",
+     "start": 22.122,
+     "end": 22.266
+    },
+    {
+     "text": "rain,",
+     "start": 22.278,
+     "end": 22.567
+    },
+    {
+     "text": "and",
+     "start": 22.951,
+     "end": 23.048
+    },
+    {
+     "text": "leave",
+     "start": 23.06,
+     "end": 23.264
+    },
+    {
+     "text": "the",
+     "start": 23.276,
+     "end": 23.348
+    },
+    {
+     "text": "desert",
+     "start": 23.36,
+     "end": 23.685
+    },
+    {
+     "text": "almost",
+     "start": 23.697,
+     "end": 24.045
+    },
+    {
+     "text": "nothing.",
+     "start": 24.057,
+     "end": 24.358
+    }
+   ]
+  }
+ ]
+}

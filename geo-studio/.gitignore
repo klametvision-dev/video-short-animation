@@ -1,0 +1,14 @@
+# The starter sounds are tiny and make a fresh clone renderable, so override the repo-wide *.wav rule.
+!assets/sfx/*.wav
+!assets/music/ambient_bed.wav
+# Generated per project; storyboard.json and timestamps.json stay versioned.
+output/**/audio/
+output/**/*.png
+output/**/*.mp4
+output/**/*.wav
+output/**/mix_report.json
+remotion/public/projects/
+remotion/public/vendor/
+node_modules/
+__pycache__/
+remotion/.cache/

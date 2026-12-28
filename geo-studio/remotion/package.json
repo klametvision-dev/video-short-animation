@@ -1,0 +1,31 @@
+{
+  "name": "geo-studio-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.18"},
+  "scripts": {
+    "build:geo": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node tools/build-countries.mjs",
+    "check:morocco": "node tools/check-morocco.mjs",
+    "studio": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node tools/render.mjs --studio",
+    "still": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node tools/render.mjs --still",
+    "render": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 node tools/render.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "6.0.1",
+    "@remotion/cli": "4.0.552",
+    "maplibre-gl": "6.23.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.552",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "7946.0.16",
+    "@types/react": "19.3.4",
+    "@types/three": "0.188.0",
+    "polygon-clipping": "0.15.7",
+    "typescript": "5.9.3"
+  }
+}

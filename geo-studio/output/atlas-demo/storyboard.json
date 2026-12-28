@@ -1,0 +1,106 @@
+{
+  "slug": "atlas-demo",
+  "title": "The Wall That Stops the Sahara",
+  "format": "9:16",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+4%",
+  "basemap": "openfreemap",
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Something enormous is holding back the largest hot desert on Earth. And it is not water.",
+      "lat": 24.5,
+      "lng": 3,
+      "zoom": 2.6,
+      "pitch": 20,
+      "bearing": -8,
+      "transition_sec": 1.8,
+      "highlight_country": null,
+      "extrude_terrain": false,
+      "label": "",
+      "3d_effect": "none",
+      "sfx": [
+        "whoosh_deep"
+      ]
+    },
+    {
+      "id": "s02",
+      "narration": "On one side, endless sand. On the other, snow, cedar forests, and green valleys.",
+      "lat": 31.2,
+      "lng": -6.2,
+      "zoom": 5.6,
+      "pitch": 50,
+      "bearing": 18,
+      "transition_sec": 2.4,
+      "highlight_country": null,
+      "extrude_terrain": 2.2,
+      "label": "What is this line?",
+      "3d_effect": "pulse",
+      "sfx": [
+        "whoosh_deep",
+        "riser"
+      ]
+    },
+    {
+      "id": "s03",
+      "narration": "This is Morocco. And the line you are looking at is the Atlas Mountains.",
+      "lat": 28.6,
+      "lng": -9.6,
+      "zoom": 4.25,
+      "pitch": 30,
+      "bearing": 0,
+      "transition_sec": 2.2,
+      "highlight_country": "MAR",
+      "extrude_terrain": 1.5,
+      "label": "MOROCCO",
+      "3d_effect": "none",
+      "sfx": [
+        "whoosh_deep",
+        "pop"
+      ],
+      "label_offset": [
+        -290,
+        20
+      ]
+    },
+    {
+      "id": "s04",
+      "narration": "Its highest peak, Toubkal, rises more than four thousand meters.",
+      "lat": 31.06,
+      "lng": -7.915,
+      "zoom": 9.6,
+      "pitch": 66,
+      "bearing": 35,
+      "transition_sec": 2.6,
+      "highlight_country": "MAR",
+      "extrude_terrain": 1.8,
+      "label": "Toubkal · 4,167 m",
+      "3d_effect": "beam",
+      "sfx": [
+        "whoosh_deep",
+        "pop"
+      ]
+    },
+    {
+      "id": "s05",
+      "narration": "Atlantic storms hit these slopes, drop their rain, and leave the desert almost nothing.",
+      "lat": 31.3,
+      "lng": -6.6,
+      "zoom": 6.4,
+      "pitch": 55,
+      "bearing": -30,
+      "transition_sec": 2.4,
+      "highlight_country": "MAR",
+      "extrude_terrain": 2.2,
+      "label": "Rain shadow",
+      "3d_effect": "arc",
+      "sfx": [
+        "whoosh_deep"
+      ],
+      "arc_from": {
+        "lat": 33.4,
+        "lng": -10.6
+      }
+    }
+  ]
+}
