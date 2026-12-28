@@ -56,7 +56,7 @@ def level_to(src: Path, dst: Path, target: float, pre: str = "") -> tuple[float,
     """Gain + true-peak limiting, repeated until the measured loudness is on target."""
     # The limiter runs at 4x rate so that inter-sample peaks are caught.
     limit = 10 ** ((TRUE_PEAK - 0.3) / 20)
-    probe = dst.with_name(dst.stem + "_pre.wav")
+    probe = src.with_name(dst.stem + "_pre.wav")
     ffmpeg("-i", src, "-af", pre or "anull", "-ar", RATE, "-c:a", "pcm_f32le", probe)
     gain = target - loudness(probe)[0]
     for _ in range(6):

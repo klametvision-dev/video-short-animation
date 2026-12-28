@@ -46,7 +46,7 @@ export const Captions: React.FC<{scenes: TimedScene[]}> = ({scenes}) => {
 				display: 'flex',
 				flexWrap: 'wrap',
 				justifyContent: 'center',
-				gap: vertical ? '4px 22px' : '4px 18px',
+				gap: vertical ? '4px 30px' : '4px 24px',
 				font: `900 ${vertical ? 78 : 62}px/1.12 Montserrat, sans-serif`,
 				textTransform: 'uppercase',
 				color: '#fff',

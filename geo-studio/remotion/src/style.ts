@@ -2,7 +2,7 @@ import type {StyleSpecification} from 'maplibre-gl';
 import {sanitizeStyle} from './morocco';
 import type {Basemap} from './types';
 
-const FONT = ['Montserrat SemiBold'];
+const FONT = ['Montserrat'];
 export const ACCENT = '#ffc247';
 export const HOT = '#ff5a3c';
 
