@@ -1,0 +1,5 @@
+Paste into the video description:
+
+Map data © OpenStreetMap contributors (openstreetmap.org/copyright), © OpenMapTiles, OpenFreeMap
+Terrain: Mapzen Terrain Tiles on AWS (github.com/tilezen/joerd/blob/master/docs/attribution.md)
+Country shapes: Natural Earth
