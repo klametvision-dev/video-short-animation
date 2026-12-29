@@ -157,7 +157,8 @@ export class EffectsLayer implements CustomLayerInterface {
 			const bob = 1 + 0.06 * Math.sin(e.age * 3);
 			dot(top, 26 * e.reveal * bob, HOT, e.fade);
 			pulses(0.5);
-		} else if (e.kind === 'arc' && e.from) {
+		} else if ((e.kind === 'arc' || e.kind === 'distance') && e.from) {
+			const flat = e.kind === 'distance';
 			const start = new THREE.Vector3().setFromSphericalCoords(1, (90 - e.from.lat) * RAD, e.from.lng * RAD);
 			const end = new THREE.Vector3().setFromSphericalCoords(1, (90 - e.lat) * RAD, e.lng * RAD);
 			const angle = Math.max(1e-6, start.angleTo(end));
@@ -165,12 +166,20 @@ export class EffectsLayer implements CustomLayerInterface {
 			const at = (t: number) => {
 				const p = start.clone().multiplyScalar(Math.sin((1 - t) * angle))
 					.add(end.clone().multiplyScalar(Math.sin(t * angle))).divideScalar(Math.sin(angle));
-				const height = angle * EARTH_M * 0.28 * Math.sin(Math.PI * t) + groundFrom + (ground - groundFrom) * t;
+				const height = (flat ? 0 : angle * EARTH_M * 0.28 * Math.sin(Math.PI * t)) + groundFrom + (ground - groundFrom) * t;
 				return this.project(Math.atan2(p.x, p.z) / RAD, Math.asin(Math.min(1, Math.max(-1, p.y))) / RAD, height);
 			};
 			const drawn = Math.max(0.01, e.reveal);
 			const points = Array.from({length: 49}, (_, i) => at((i / 48) * drawn));
-			add(this.tube(points, 14 * px * unit, HOT, (t) => 0.28 * t * e.fade));
+			if (flat) {
+				add(this.tube(points, 5 * px * unit, ACCENT, () => 0.95 * e.fade, false));
+				dot(points[0], 13, '#ffffff', e.fade);
+				dot(points[48], 13, '#ffffff', e.fade);
+				return;
+			}
+			// Three nested tubes read as a glow around a hot core.
+			add(this.tube(points, 26 * px * unit, HOT, (t) => 0.13 * t * e.fade));
+			add(this.tube(points, 13 * px * unit, HOT, (t) => 0.32 * t * e.fade));
 			add(this.tube(points, 4.5 * px * unit, '#fff0cc', (t) => (0.35 + 0.65 * t) * e.fade));
 			dot(points[48], 11, '#ffffff', e.fade);
 			if (e.reveal >= 1) pulses(0.7);

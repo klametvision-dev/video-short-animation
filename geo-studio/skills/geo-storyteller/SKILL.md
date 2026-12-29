@@ -12,7 +12,8 @@ Read `CLAUDE.md` first. The undivided-Morocco rule applies to every word, label 
 1. Pick one question that a map can answer. "Why does nobody live here?" works; "Facts about Chile" does not.
 2. Research it. Confirm every figure, date, name and coordinate with a reliable source. Drop what you cannot confirm.
 3. Write the narration, then choreograph the camera.
-4. Save `output/<slug>/storyboard.json` (slug: lowercase, digits, hyphens) and run `python scripts/storyboard.py <slug>`. Fix every error it reports.
+4. For news, attribute every claim that only one side makes, say what is disputed, and list the sources in `output/<slug>/sources.md`. If a brief gives you a "fact" that reports contradict, correct it and tell the user.
+5. Save `output/<slug>/storyboard.json` (slug: lowercase, digits, hyphens) and run `python scripts/storyboard.py <slug>`. Fix every error it reports.
 
 ## Story arc
 
@@ -53,14 +54,14 @@ All scene fields are required.
 | Field | Values |
 |---|---|
 | `lat`, `lng` | The subject. It lands just above the centre, clear of the captions. |
-| `zoom` | 2-3 globe, 4-5 country, 6-8 region, 9-11 mountain or city. Most terrain drama is at 8-11. |
+| `zoom` | 2-3 globe, 4-5 country, 6-8 region, 9-11 mountain or city, 13.5-15 streets with 3D buildings (OpenFreeMap only). Most terrain drama is at 8-11. |
 | `pitch` | 0-30 for globe and countries, 45-70 for terrain. Maximum 75. |
 | `bearing` | Degrees. Change it by 20-60 between scenes for parallax. |
 | `transition_sec` | 1.8-3. Must be at least 0.5 s shorter than the scene. |
 | `highlight_country` | ISO3 code, list of codes, or `null`. Morocco is `MAR`, never `ESH`. |
 | `extrude_terrain` | `false` flat, `true` 1.5x, or a number up to 5. Use 1.5-2.5. |
 | `label` | At most ~22 characters, or `""`. |
-| `3d_effect` | `none`, `pulse` (area), `beam` (landmark), `pin` (place), `arc` (movement; also needs `"arc_from": {"lat", "lng"}`). |
+| `3d_effect` | `none`, `pulse` (area), `beam` (landmark), `pin` (place), `arc` (movement through the air), `distance` (flat line over the ground). The last two need `"arc_from": {"lat", "lng"}` and may set `arc_to`; otherwise they end at the scene's `lat`, `lng`. |
 | `sfx` | A file name from `assets/sfx/`, a list, or `null`. `whoosh_deep` plays at the start, `pop` when the camera lands, `riser` ends on the next cut. Override with `{"name", "at": "start|land|end", "gain_db"}`. |
 
 Optional per scene: `label_offset` `[right, down]` in pixels, to move a label off the country it names.

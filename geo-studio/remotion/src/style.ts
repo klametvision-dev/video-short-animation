@@ -23,7 +23,7 @@ export const buildStyle = (geoUrl: string, basemap: Basemap): StyleSpecification
 			'fog-ground-blend': 0.75,
 			'horizon-fog-blend': 0.6,
 			'sky-horizon-blend': 0.7,
-			'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 5, 0.6, 7, 0],
+			'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.7, 3, 0.45, 6, 0],
 		},
 		light: {anchor: 'map', position: [1.5, 315, 45]},
 		sources: {
@@ -69,7 +69,11 @@ export const buildStyle = (geoUrl: string, basemap: Basemap): StyleSpecification
 			},
 			{
 				id: 'ocean', type: 'fill', source: 'ocean',
-				paint: {'fill-color': '#0e3350', 'fill-opacity': 0.8, 'fill-antialias': false},
+				paint: {
+					'fill-color': '#0e3350', 'fill-antialias': false,
+					// This coastline is too coarse for city views; OpenStreetMap's takes over there.
+					'fill-opacity': osm ? ['interpolate', ['linear'], ['zoom'], 9, 0.8, 10.5, 0] : 0.8,
+				},
 			},
 			...(osm
 				? ([
@@ -79,20 +83,35 @@ export const buildStyle = (geoUrl: string, basemap: Basemap): StyleSpecification
 							paint: {'fill-color': '#14486a', 'fill-opacity': 0.9},
 						},
 						{
+							id: 'sea-close', type: 'fill', source: 'osm', 'source-layer': 'water', minzoom: 9,
+							filter: ['==', ['get', 'class'], 'ocean'],
+							paint: {
+								'fill-color': '#0e3350',
+								'fill-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0, 10, 0.92],
+							},
+						},
+						{
 							id: 'rivers', type: 'line', source: 'osm', 'source-layer': 'waterway', minzoom: 6,
 							filter: ['==', ['get', 'class'], 'river'],
 							paint: {'line-color': '#3f87a6', 'line-width': 1.6, 'line-opacity': 0.7},
 						},
 						{
 							id: 'roads', type: 'line', source: 'osm', 'source-layer': 'transportation', minzoom: 7,
-							filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary']]],
+							filter: [
+								'any',
+								['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary']]],
+								['all', ['>=', ['zoom'], 12], ['in', ['get', 'class'], ['literal', ['secondary', 'tertiary', 'minor']]]],
+							],
 							paint: {'line-color': '#ffdf9e', 'line-width': 1.4, 'line-opacity': 0.4},
 						},
 					] as StyleSpecification['layers'])
 				: []),
 			{
 				id: 'country-borders', type: 'line', source: 'countries',
-				paint: {'line-color': '#ffffff', 'line-width': 1.6, 'line-opacity': 0.42},
+				paint: {
+					'line-color': '#ffffff', 'line-width': 1.6,
+					'line-opacity': ['interpolate', ['linear'], ['zoom'], 10, 0.42, 11.5, osm ? 0 : 0.42],
+				},
 			},
 			{
 				id: 'highlight-fill', type: 'fill', source: 'countries',
@@ -123,6 +142,20 @@ export const buildStyle = (geoUrl: string, basemap: Basemap): StyleSpecification
 			},
 			...(osm
 				? ([
+						{
+							id: 'buildings', type: 'fill-extrusion', source: 'osm', 'source-layer': 'building', minzoom: 13,
+							filter: ['!=', ['get', 'hide_3d'], true],
+							paint: {
+								'fill-extrusion-color': [
+									'interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 5],
+									0, '#b89a72', 20, '#d9bd92', 60, '#f3e3c4',
+								],
+								// Low-rise cities vanish at true scale from this far up, so heights are doubled.
+								'fill-extrusion-height': ['*', 2, ['coalesce', ['get', 'render_height'], 5]],
+								'fill-extrusion-base': ['*', 2, ['coalesce', ['get', 'render_min_height'], 0]],
+								'fill-extrusion-opacity': 0.95,
+							},
+						},
 						{
 							id: 'cities', type: 'symbol', source: 'osm', 'source-layer': 'place', minzoom: 5.5,
 							filter: ['all', ['==', ['get', 'class'], 'city'], ['<=', ['coalesce', ['get', 'rank'], 99], 7]],

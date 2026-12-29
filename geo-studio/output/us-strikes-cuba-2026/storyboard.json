@@ -1,0 +1,231 @@
+{
+  "slug": "us-strikes-cuba-2026",
+  "title": "1:48 A.M.: How U.S. Jets Struck Havana",
+  "format": "9:16",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+6%",
+  "music": "ambient_bed.wav",
+  "basemap": "openfreemap",
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "At 1:48 a.m., U.S. F-35 stealth jets launched bombs at Havana. Officials say they never entered Cuban airspace.",
+      "lat": 23.3,
+      "lng": -81.6,
+      "zoom": 5.0,
+      "pitch": 25,
+      "bearing": -6,
+      "transition_sec": 2.0,
+      "highlight_country": "CUB",
+      "extrude_terrain": false,
+      "label": "1:48 A.M. · DEC 28",
+      "3d_effect": "none",
+      "sfx": [
+        "whoosh_deep",
+        "riser"
+      ],
+      "label_offset": [
+        0,
+        -190
+      ]
+    },
+    {
+      "id": "s02",
+      "narration": "President Trump says they flew right over. Either way, Key West and Havana are only about ninety nautical miles apart.",
+      "lat": 23.85,
+      "lng": -82.05,
+      "zoom": 6.9,
+      "pitch": 35,
+      "bearing": 14,
+      "transition_sec": 2.4,
+      "highlight_country": null,
+      "extrude_terrain": 1,
+      "label": "≈ 90 nautical miles",
+      "3d_effect": "distance",
+      "sfx": [
+        "whoosh_deep",
+        "pop"
+      ],
+      "arc_from": {
+        "lat": 24.5551,
+        "lng": -81.78
+      },
+      "arc_to": {
+        "lat": 23.1136,
+        "lng": -82.3666
+      },
+      "label_offset": [
+        -60,
+        -300
+      ]
+    },
+    {
+      "id": "s03",
+      "narration": "The weapons were GPS-guided Small Diameter Bombs. Each one can glide up to forty-six miles.",
+      "lat": 23.41,
+      "lng": -82.26,
+      "zoom": 9.0,
+      "pitch": 60,
+      "bearing": 158,
+      "transition_sec": 2.4,
+      "highlight_country": null,
+      "extrude_terrain": 1.5,
+      "label": "Illustrative path",
+      "3d_effect": "arc",
+      "sfx": [
+        "whoosh_deep",
+        "riser"
+      ],
+      "arc_from": {
+        "lat": 23.68,
+        "lng": -82.18
+      },
+      "arc_to": {
+        "lat": 23.142,
+        "lng": -82.34
+      },
+      "label_offset": [
+        0,
+        -420
+      ]
+    },
+    {
+      "id": "s04",
+      "narration": "About nine minutes later, they hit a military facility and naval shipyard in the Port of Havana.",
+      "lat": 23.1405,
+      "lng": -82.3425,
+      "zoom": 14.0,
+      "pitch": 60,
+      "bearing": 95,
+      "transition_sec": 2.6,
+      "highlight_country": null,
+      "extrude_terrain": 1.2,
+      "label": "Port of Havana",
+      "3d_effect": "beam",
+      "sfx": [
+        "whoosh_deep",
+        "pop"
+      ]
+    },
+    {
+      "id": "s05",
+      "narration": "Washington links the site to a Cuban drone and missile program.",
+      "lat": 23.142,
+      "lng": -82.34,
+      "zoom": 14.7,
+      "pitch": 62,
+      "bearing": 150,
+      "transition_sec": 1.6,
+      "highlight_country": null,
+      "extrude_terrain": 1.2,
+      "label": "Casablanca district",
+      "3d_effect": "pulse",
+      "sfx": [
+        "whoosh_deep"
+      ],
+      "label_offset": [
+        0,
+        -90
+      ]
+    },
+    {
+      "id": "s06",
+      "narration": "The White House says that program put Gulf Coast refineries and shipping lanes at risk. Some lawmakers and experts question that threat.",
+      "lat": 28.8,
+      "lng": -91.2,
+      "zoom": 5.3,
+      "pitch": 40,
+      "bearing": -12,
+      "transition_sec": 2.8,
+      "highlight_country": null,
+      "extrude_terrain": 1,
+      "label": "Gulf Coast",
+      "3d_effect": "pulse",
+      "sfx": [
+        "whoosh_deep",
+        "pop"
+      ]
+    },
+    {
+      "id": "s07",
+      "narration": "Cuba says it has neither acquired nor developed offensive weapons to attack U.S. territory.",
+      "lat": 21.9,
+      "lng": -79.6,
+      "zoom": 5.7,
+      "pitch": 42,
+      "bearing": 10,
+      "transition_sec": 2.4,
+      "highlight_country": "CUB",
+      "extrude_terrain": 1.5,
+      "label": "Cuba denies it",
+      "3d_effect": "none",
+      "sfx": [
+        "whoosh_deep"
+      ],
+      "label_offset": [
+        0,
+        -230
+      ]
+    },
+    {
+      "id": "s08",
+      "narration": "This is the first U.S. military operation against Cuba since the Bay of Pigs, in 1961.",
+      "lat": 23.6,
+      "lng": -83.4,
+      "zoom": 4.35,
+      "pitch": 40,
+      "bearing": -14,
+      "transition_sec": 2.2,
+      "highlight_country": [
+        "USA",
+        "CUB"
+      ],
+      "extrude_terrain": 1,
+      "label": "First since 1961",
+      "3d_effect": "none",
+      "sfx": [
+        "whoosh_deep",
+        "pop"
+      ],
+      "label_offset": [
+        0,
+        -60
+      ]
+    },
+    {
+      "id": "s09",
+      "narration": "Hours later, Havana cut diplomatic relations with Washington.",
+      "lat": 23.05,
+      "lng": -82.3,
+      "zoom": 7.4,
+      "pitch": 55,
+      "bearing": 24,
+      "transition_sec": 1.6,
+      "highlight_country": "CUB",
+      "extrude_terrain": 1.5,
+      "label": "Relations severed",
+      "3d_effect": "pin",
+      "sfx": [
+        "whoosh_deep",
+        "riser"
+      ]
+    },
+    {
+      "id": "s10",
+      "narration": "Trump says, we aren't finished. Cuba says it will answer any new attack. So who moves next in the Caribbean?",
+      "lat": 20.5,
+      "lng": -78.0,
+      "zoom": 3.5,
+      "pitch": 18,
+      "bearing": 0,
+      "transition_sec": 2.6,
+      "highlight_country": "CUB",
+      "extrude_terrain": false,
+      "label": "",
+      "3d_effect": "none",
+      "sfx": [
+        "whoosh_deep"
+      ]
+    }
+  ]
+}

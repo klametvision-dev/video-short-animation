@@ -146,8 +146,8 @@ export const MapStage: React.FC<Props> = ({scenes, basemap, tiles}) => {
 			const s = scenes[n];
 			const age = Math.max(0, sec - s.start - transitionOf(s) * 0.8);
 			return {
-				kind: s['3d_effect'] ?? 'none', lng: s.lng, lat: s.lat, from: s.arc_from,
-				reveal: smooth(age / (s['3d_effect'] === 'arc' ? 1.6 : 0.7)), fade, age,
+				kind: s['3d_effect'] ?? 'none', lng: s.arc_to?.lng ?? s.lng, lat: s.arc_to?.lat ?? s.lat, from: s.arc_from,
+				reveal: smooth(age / (s.arc_from ? 2.2 : 0.7)), fade, age,
 			};
 		};
 		layer.current.effects = [effect(i, progress(i) > 0.8 ? 1 : 0), ...(i > 0 ? [effect(i - 1, leave)] : [])];
@@ -170,7 +170,7 @@ export const MapStage: React.FC<Props> = ({scenes, basemap, tiles}) => {
 	const enter = smooth(shown / 0.35);
 	const exit = smooth((scene.end - sec) / 0.2);
 	const [dx, dy] = scene.label_offset ?? [0, 0];
-	const lift = {none: 0, pulse: 80, arc: 90, pin: 220, beam: 300}[scene['3d_effect'] ?? 'none'];
+	const lift = {none: 0, pulse: 80, arc: 90, distance: 0, pin: 220, beam: 300}[scene['3d_effect'] ?? 'none'];
 
 	return (
 		<AbsoluteFill>

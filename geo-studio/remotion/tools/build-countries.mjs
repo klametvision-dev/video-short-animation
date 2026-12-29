@@ -84,7 +84,36 @@ mkdirSync(outDir, {recursive: true});
 writeFileSync(outFile, JSON.stringify({type: 'FeatureCollection', features}));
 console.log(`Wrote ${features.length} countries; Morocco = ${merged.length} polygon(s) → ${outFile}`);
 
-const sea = ocean.features.map((f) => ({
-	type: 'Feature', properties: {}, geometry: {type: 'MultiPolygon', coordinates: compact(polygonsOf(f.geometry))},
-}));
+// One world-sized polygon triangulates wrongly at some zooms and floods whole countries, so the
+// ocean is cut into 10-degree cells. Clipping also repairs self-touching rings.
+const CELL = 10;
+const bounds = (polygon) => {
+	const xs = polygon[0].map((p) => p[0]);
+	const ys = polygon[0].map((p) => p[1]);
+	const range = (v) => [v.reduce((m, n) => Math.min(m, n)), v.reduce((m, n) => Math.max(m, n))];
+	return [range(xs), range(ys)];
+};
+const cut = (polygons, lng, lat, size) => {
+	const box = [[[lng, lat], [lng + size, lat], [lng + size, lat + size], [lng, lat + size], [lng, lat]]];
+	const near = polygons.filter((p) => {
+		const [[x0, x1], [y0, y1]] = bounds(p);
+		return x0 < lng + size && x1 > lng && y0 < lat + size && y1 > lat;
+	});
+	return near.length ? polygonClipping.intersection(near, box) : [];
+};
+const water = ocean.features.flatMap((f) => compact(polygonsOf(f.geometry)));
+const sea = [];
+// Quarter the work first: clipping a cell out of a 90-degree block is far cheaper than out of the world.
+for (let X = -180; X < 180; X += 90) {
+	for (let Y = -90; Y < 90; Y += 90) {
+		const block = cut(water, X, Y, 90);
+		for (let x = X; x < X + 90; x += CELL) {
+			for (let y = Y; y < Y + 90; y += CELL) {
+				const coordinates = compact(cut(block, x, y, CELL));
+				if (coordinates.length) sea.push({type: 'Feature', properties: {}, geometry: {type: 'MultiPolygon', coordinates}});
+			}
+		}
+	}
+}
 writeFileSync(join(outDir, 'ocean.geojson'), JSON.stringify({type: 'FeatureCollection', features: sea}));
+console.log(`Ocean cut into ${sea.length} cells`);

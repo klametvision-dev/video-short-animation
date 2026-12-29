@@ -17,7 +17,7 @@ OUTPUT = ROOT / "output"
 SFX_DIR = ROOT / "assets" / "sfx"
 MUSIC_DIR = ROOT / "assets" / "music"
 
-EFFECTS = {"none", "beam", "arc", "pulse", "pin"}
+EFFECTS = {"none", "beam", "arc", "distance", "pulse", "pin"}
 RANGES = {"lat": (-85, 85), "lng": (-180, 180), "zoom": (0, 16), "pitch": (0, 75),
           "bearing": (-360, 360), "transition_sec": (0.5, 6)}
 REQUIRED = ("id", "narration", *RANGES, "highlight_country", "extrude_terrain",
@@ -110,11 +110,13 @@ def validate(board: dict) -> list[str]:
             errors.append(f"{where}: extrude_terrain must be true, false or an exaggeration 0-5")
         if s["3d_effect"] not in EFFECTS | {None}:
             errors.append(f"{where}: 3d_effect must be one of {sorted(EFFECTS)}")
-        if s["3d_effect"] == "arc":
-            origin = s.get("arc_from")
-            if not (isinstance(origin, dict) and _is_number(origin.get("lat"))
-                    and _is_number(origin.get("lng"))):
-                errors.append(f"{where}: an arc needs arc_from {{lat, lng}}")
+        if s["3d_effect"] in ("arc", "distance") and "arc_from" not in s:
+            errors.append(f"{where}: {s['3d_effect']} needs arc_from {{lat, lng}}")
+        for key in ("arc_from", "arc_to"):
+            point = s.get(key)
+            if key in s and not (isinstance(point, dict) and _is_number(point.get("lat"))
+                                 and _is_number(point.get("lng"))):
+                errors.append(f"{where}: {key} must be {{lat, lng}}")
         offset = s.get("label_offset", [0, 0])
         if not (isinstance(offset, list) and len(offset) == 2 and all(map(_is_number, offset))):
             errors.append(f"{where}: label_offset must be [right, down] in pixels")

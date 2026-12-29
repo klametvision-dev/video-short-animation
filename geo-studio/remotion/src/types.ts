@@ -1,4 +1,4 @@
-export type Effect = 'none' | 'beam' | 'arc' | 'pulse' | 'pin';
+export type Effect = 'none' | 'beam' | 'arc' | 'distance' | 'pulse' | 'pin';
 
 export type Scene = {
 	id: string;
@@ -16,7 +16,9 @@ export type Scene = {
 	/** Pixels right and down from the default label position */
 	label_offset?: [number, number];
 	'3d_effect': Effect | null;
+	/** Ends of an arc or distance line; arc_to defaults to the scene's own lat/lng */
 	arc_from?: {lat: number; lng: number};
+	arc_to?: {lat: number; lng: number};
 };
 
 export type Basemap = 'openfreemap' | 'terrain';
