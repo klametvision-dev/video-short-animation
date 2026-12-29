@@ -11,6 +11,7 @@ if (browser) Config.setBrowserExecutable(browser);
 Config.setChromiumOpenGlRenderer(process.platform === 'linux' ? 'swangle' : 'angle');
 Config.setCodec('h264');
 Config.setPixelFormat('yuv420p');
+Config.setColorSpace('bt709'); // standard video range and tags, so players and platforms agree on colour
 Config.setCrf(18);
 Config.setVideoImageFormat('jpeg');
 Config.setJpegQuality(95);

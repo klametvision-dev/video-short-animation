@@ -24,7 +24,7 @@ npm run render -- <slug>               # → output/<slug>/final.mp4 (H.264), cr
 npm run render -- <slug> --local-only  # the same without the upload; only if the user asks
 ```
 
-Software WebGL needs about 2 s per frame on 4 cores (roughly 1 hour per minute of video at 30 fps), so run the render in the background. The time left is printed. Leave concurrency at 1; more tabs are slower. Tiles are cached in `.cache/tiles`, so a second render is faster.
+Software WebGL needs about 2-5 s per frame on 4 cores (the 26 s demo took 43 minutes), so run the render in the background. The time left is printed. Leave concurrency at 1; more tabs are slower. Tiles are cached in `.cache/tiles`, so a second render is faster.
 
 If OpenFreeMap is blocked, ask for `tiles.openfreemap.org` to be allowed. `--basemap=terrain` renders without it, but has no rivers, roads or city names. Tell the user if you used it.
 
